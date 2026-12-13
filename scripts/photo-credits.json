@@ -1,0 +1,515 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f164651843.webp",
+   "files": [
+    "photo-f164651843-500.webp",
+    "photo-f164651843-960.webp",
+    "photo-f164651843.webp"
+   ],
+   "id": "f164651843",
+   "alt": "Red rose flower 2",
+   "by": "Aerous",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_rose_flower_2.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f126641125.webp",
+   "files": [
+    "photo-f126641125-500.webp",
+    "photo-f126641125-960.webp",
+    "photo-f126641125.webp"
+   ],
+   "id": "f126641125",
+   "alt": "Red Rose. jpg",
+   "by": "Harivishnu ES",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Rose._jpg.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f165134018.webp",
+   "files": [
+    "photo-f165134018-500.webp",
+    "photo-f165134018-960.webp",
+    "photo-f165134018.webp"
+   ],
+   "id": "f165134018",
+   "alt": "Red-Rose-Sitia-Crete",
+   "by": "Petro Stelte",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Red-Rose-Sitia-Crete.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f109533992.webp",
+   "files": [
+    "photo-f109533992-500.webp",
+    "photo-f109533992-960.webp",
+    "photo-f109533992.webp"
+   ],
+   "id": "f109533992",
+   "alt": "A White Rose flower",
+   "by": "Vasil Vyagov",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:A_White_Rose_flower.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f89707835.webp",
+   "files": [
+    "photo-f89707835-500.webp",
+    "photo-f89707835-960.webp",
+    "photo-f89707835.webp"
+   ],
+   "id": "f89707835",
+   "alt": "White rose flower",
+   "by": "P.T.Đ",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:White_rose_flower.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f165371287.webp",
+   "files": [
+    "photo-f165371287-500.webp",
+    "photo-f165371287-960.webp",
+    "photo-f165371287.webp"
+   ],
+   "id": "f165371287",
+   "alt": "White-Rose-Sitia-Crete",
+   "by": "Petro Stelte",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:White-Rose-Sitia-Crete.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f134019264.webp",
+   "files": [
+    "photo-f134019264-500.webp",
+    "photo-f134019264-960.webp",
+    "photo-f134019264.webp"
+   ],
+   "id": "f134019264",
+   "alt": "Pink Peony Flower",
+   "by": "Nathanieljoyce",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_Peony_Flower.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f112961715.webp",
+   "files": [
+    "photo-f112961715-500.webp",
+    "photo-f112961715-960.webp",
+    "photo-f112961715.webp"
+   ],
+   "id": "f112961715",
+   "alt": "Pink Peony (28473643648)",
+   "by": "Cindy Gustafson",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_Peony_(28473643648).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f7221381.webp",
+   "files": [
+    "photo-f7221381-500.webp",
+    "photo-f7221381-960.webp",
+    "photo-f7221381.webp"
+   ],
+   "id": "f7221381",
+   "alt": "Peony Pink",
+   "by": "Bengt-re",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Peony_Pink.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f187552995.webp",
+   "files": [
+    "photo-f187552995-500.webp",
+    "photo-f187552995-960.webp",
+    "photo-f187552995.webp"
+   ],
+   "id": "f187552995",
+   "alt": "Pink tulip on black",
+   "by": "th_norge",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_tulip_on_black.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f103572559.webp",
+   "files": [
+    "photo-f103572559-500.webp",
+    "photo-f103572559-960.webp",
+    "photo-f103572559.webp"
+   ],
+   "id": "f103572559",
+   "alt": "Pink tulip, 2021-04-12, Beechview, 02",
+   "by": "Cbaile19",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_tulip,_2021-04-12,_Beechview,_02.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f146664382.webp",
+   "files": [
+    "photo-f146664382-500.webp",
+    "photo-f146664382-960.webp",
+    "photo-f146664382.webp"
+   ],
+   "id": "f146664382",
+   "alt": "Pink tulip - macro (27345888124)",
+   "by": "Susanne Nilsson",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_tulip_-_macro_(27345888124).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f76420749.webp",
+   "files": [
+    "photo-f76420749-500.webp",
+    "photo-f76420749-960.webp",
+    "photo-f76420749.webp"
+   ],
+   "id": "f76420749",
+   "alt": "Pink tulips on a black table",
+   "by": "George E. Koronaios",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_tulips_on_a_black_table.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f166525960.webp",
+   "files": [
+    "photo-f166525960-500.webp",
+    "photo-f166525960-960.webp",
+    "photo-f166525960.webp"
+   ],
+   "id": "f166525960",
+   "alt": "Hydrangea macrophylla (flowers)",
+   "by": "Ірина Бучнєва",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_(flowers).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f148655444.webp",
+   "files": [
+    "photo-f148655444-500.webp",
+    "photo-f148655444-960.webp",
+    "photo-f148655444.webp"
+   ],
+   "id": "f148655444",
+   "alt": "Hydrangea macrophylla (Flower)",
+   "by": "Kuldhar Rabha",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla_(Flower).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f72809270.webp",
+   "files": [
+    "photo-f72809270-500.webp",
+    "photo-f72809270-960.webp",
+    "photo-f72809270.webp"
+   ],
+   "id": "f72809270",
+   "alt": "Hydrangea flower white",
+   "by": "Ceiba chodatii",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hydrangea_flower_white.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f79318188.webp",
+   "files": [
+    "photo-f79318188-500.webp",
+    "photo-f79318188-960.webp",
+    "photo-f79318188.webp"
+   ],
+   "id": "f79318188",
+   "alt": "Pink Lilium Oriental Marlon flower",
+   "by": "George E. Koronaios",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Pink_Lilium_Oriental_Marlon_flower.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f8120811.webp",
+   "files": [
+    "photo-f8120811-500.webp",
+    "photo-f8120811-960.webp",
+    "photo-f8120811.webp"
+   ],
+   "id": "f8120811",
+   "alt": "Lilium (pink cultivar) 02",
+   "by": "Kor!An (Корзун Андрей)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Lilium_(pink_cultivar)_02.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f1924388.webp",
+   "files": [
+    "photo-f1924388-500.webp",
+    "photo-f1924388-960.webp",
+    "photo-f1924388.webp"
+   ],
+   "id": "f1924388",
+   "alt": "Lilium pink perfection",
+   "by": "Dada",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lilium_pink_perfection.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f575721.webp",
+   "files": [
+    "photo-f575721-500.webp",
+    "photo-f575721-960.webp",
+    "photo-f575721.webp"
+   ],
+   "id": "f575721",
+   "alt": "Lilium candidum beentree",
+   "by": "Unknown author",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Lilium_candidum_beentree.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61711770.webp",
+   "files": [
+    "photo-f61711770-500.webp",
+    "photo-f61711770-960.webp",
+    "photo-f61711770.webp"
+   ],
+   "id": "f61711770",
+   "alt": "22, Bridal bouquet (Unsplash)",
+   "by": "Alvin Mahmudov alvinmahmudov",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:22,_Bridal_bouquet_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61811544.webp",
+   "files": [
+    "photo-f61811544-500.webp",
+    "photo-f61811544-960.webp",
+    "photo-f61811544.webp"
+   ],
+   "id": "f61811544",
+   "alt": "Peony vase (Unsplash)",
+   "by": "Alexandra Seinet alexseinet",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Peony_vase_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f112795716.webp",
+   "files": [
+    "photo-f112795716-500.webp",
+    "photo-f112795716-960.webp",
+    "photo-f112795716.webp"
+   ],
+   "id": "f112795716",
+   "alt": "Bouquet of white roses (2486808368)",
+   "by": "Ruth Hartnup from Vancouver, Canada",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bouquet_of_white_roses_(2486808368).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f70213700.webp",
+   "files": [
+    "photo-f70213700-500.webp",
+    "photo-f70213700-960.webp",
+    "photo-f70213700.webp"
+   ],
+   "id": "f70213700",
+   "alt": "Bouquet of Roses (3701147946)",
+   "by": "Sharon Mollerus",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bouquet_of_Roses_(3701147946).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f66016181.webp",
+   "files": [
+    "photo-f66016181-500.webp",
+    "photo-f66016181-960.webp",
+    "photo-f66016181.webp"
+   ],
+   "id": "f66016181",
+   "alt": "Red Roses bouquet spray",
+   "by": "Nancy Wong",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Roses_bouquet_spray.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f25641607.webp",
+   "files": [
+    "photo-f25641607-500.webp",
+    "photo-f25641607-960.webp",
+    "photo-f25641607.webp"
+   ],
+   "id": "f25641607",
+   "alt": "Bouquet of peonies 12",
+   "by": "Kor!An (Андрей Корзун)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bouquet_of_peonies_12.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f102818024.webp",
+   "files": [
+    "photo-f102818024-500.webp",
+    "photo-f102818024-960.webp",
+    "photo-f102818024.webp"
+   ],
+   "id": "f102818024",
+   "alt": "Paeonia lactiflora flower bouquet",
+   "by": "Liilia Moroz",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Paeonia_lactiflora_flower_bouquet.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f22389183.webp",
+   "files": [
+    "photo-f22389183-500.webp",
+    "photo-f22389183-960.webp",
+    "photo-f22389183.webp"
+   ],
+   "id": "f22389183",
+   "alt": "White rose bridal bouquet",
+   "by": "Vimukthi",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:White_rose_bridal_bouquet.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f2408336.webp",
+   "files": [
+    "photo-f2408336-500.webp",
+    "photo-f2408336-960.webp",
+    "photo-f2408336.webp"
+   ],
+   "id": "f2408336",
+   "alt": "Rose hydrangea calla wedding bouquet",
+   "by": "Photo by and (c)2007 Jina Lee",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Rose_hydrangea_calla_wedding_bouquet.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f122960066.webp",
+   "files": [
+    "photo-f122960066-500.webp",
+    "photo-f122960066-960.webp",
+    "photo-f122960066.webp"
+   ],
+   "id": "f122960066",
+   "alt": "Flower bouquet for a newborn in Christmas",
+   "by": "M&A",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Flower_bouquet_for_a_newborn_in_Christmas.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f77137053.webp",
+   "files": [
+    "photo-f77137053-500.webp",
+    "photo-f77137053-960.webp",
+    "photo-f77137053.webp"
+   ],
+   "id": "f77137053",
+   "alt": "A bouquet of pink tulips in a basket",
+   "by": "George E. Koronaios",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:A_bouquet_of_pink_tulips_in_a_basket.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f148471964.webp",
+   "files": [
+    "photo-f148471964-500.webp",
+    "photo-f148471964-960.webp",
+    "photo-f148471964.webp"
+   ],
+   "id": "f148471964",
+   "alt": "Rose bouquet, Döhren",
+   "by": "Gerda Arendt",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Rose_bouquet,_D%C3%B6hren.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f138226689.webp",
+   "files": [
+    "photo-f138226689-500.webp",
+    "photo-f138226689-960.webp",
+    "photo-f138226689.webp"
+   ],
+   "id": "f138226689",
+   "alt": "Florist working",
+   "by": "direct2Florist",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Florist_working.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f37656991.webp",
+   "files": [
+    "photo-f37656991-500.webp",
+    "photo-f37656991-960.webp",
+    "photo-f37656991.webp"
+   ],
+   "id": "f37656991",
+   "alt": "Creaflor Bloemist fleurist",
+   "by": "Creaflor",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Creaflor_Bloemist_fleurist.JPG",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
