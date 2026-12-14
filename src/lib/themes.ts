@@ -20,6 +20,18 @@ export interface SceneTheme {
   snow: boolean;
   /** UI ink over the scene. */
   dark: boolean;
+  /** The set behind the bouquet: a curved sweep, lit and textured per atmosphere. */
+  set: {
+    floor: string;
+    wall: string;
+    glow: string;
+    glowStrength: number;
+    /** Weights of the set's details, blended when the atmosphere changes. */
+    folds: number;
+    window: number;
+    bokeh: number;
+    bokehColor: string;
+  };
 }
 
 export const themes: Record<ThemeId, SceneTheme> = {
@@ -42,6 +54,7 @@ export const themes: Record<ThemeId, SceneTheme> = {
     exposure: 1.02,
     snow: false,
     dark: false,
+    set: { floor: "#E2C2C5", wall: "#E9CDD0", glow: "#FFF1EE", glowStrength: 0.55, folds: 1, window: 0, bokeh: 0, bokehColor: "#FFFFFF" },
   },
   midnight: {
     id: "midnight",
@@ -54,14 +67,15 @@ export const themes: Record<ThemeId, SceneTheme> = {
     shadowOpacity: 0.5,
     hemiSky: "#3B4C7A",
     hemiGround: "#05080F",
-    hemiIntensity: 0.35,
-    key: { color: "#FFE2BC", intensity: 2.1, position: [2.6, 3.2, 1.6] },
+    hemiIntensity: 0.7,
+    key: { color: "#FFE2BC", intensity: 2.6, position: [2.6, 3.2, 1.6] },
     rim: { color: "#9FB7FF", intensity: 3.2, position: [-1.6, 2.6, -3.0] },
-    fill: { color: "#2A3A66", intensity: 0.25 },
+    fill: { color: "#3A4C80", intensity: 0.65 },
     envIntensity: 0.22,
     exposure: 0.95,
     snow: false,
     dark: true,
+    set: { floor: "#0B1328", wall: "#111C38", glow: "#3E4D7E", glowStrength: 0.38, folds: 0.35, window: 0, bokeh: 1, bokehColor: "#E8C58E" },
   },
   daylight: {
     id: "daylight",
@@ -82,6 +96,7 @@ export const themes: Record<ThemeId, SceneTheme> = {
     exposure: 1.0,
     snow: false,
     dark: false,
+    set: { floor: "#E6DDCC", wall: "#EEE7DA", glow: "#FFF8EA", glowStrength: 0.35, folds: 0, window: 1, bokeh: 0, bokehColor: "#FFFFFF" },
   },
   winter: {
     id: "winter",
@@ -102,6 +117,7 @@ export const themes: Record<ThemeId, SceneTheme> = {
     exposure: 1.0,
     snow: true,
     dark: false,
+    set: { floor: "#D9E2EA", wall: "#DFE7EE", glow: "#FFFFFF", glowStrength: 0.5, folds: 0, window: 0.35, bokeh: 0.6, bokehColor: "#FFFFFF" },
   },
 };
 

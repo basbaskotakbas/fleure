@@ -8,6 +8,7 @@ import type { BouquetConfig } from "@/lib/bouquet";
 import { materials } from "@/three/materials";
 import { stemGeometry } from "@/three/geometry";
 import { FlowerModel } from "./FlowerModel";
+import { INSTANCE_FROM, InstancedFlowers } from "./InstancedFlowers";
 import { Packaging } from "./Packaging";
 
 interface Props {
@@ -70,13 +71,20 @@ export function BouquetArrangement({ config, interactive, reducedMotion, selecte
     mesh.computeBoundingSphere();
   }, [arrangement]);
 
+  const big = arrangement.placements.length >= INSTANCE_FROM;
+  const hover = (id: string | null) => {
+    setHovered(id);
+    if (interactive) document.body.style.cursor = id ? "pointer" : "";
+  };
+  const live = useMemo(() => rendered.filter((r) => !r.exiting), [rendered]);
   const exited = (id: string) => setRendered((prev) => prev.filter((r) => !(r.exiting && r.placement.id === id)));
 
   return (
     <group
       onPointerMissed={interactive ? () => onSelect?.(null) : undefined}
     >
-      {rendered.map((r) => (
+      {big && <InstancedFlowers items={live} interactive={interactive} selectedId={selectedId} onHover={hover} onSelect={(id) => onSelect?.(id)} />}
+      {!big && rendered.map((r) => (
         <FlowerModel
           key={r.placement.id}
           placement={r.placement}
@@ -86,10 +94,7 @@ export function BouquetArrangement({ config, interactive, reducedMotion, selecte
           hovered={hovered === r.placement.id}
           selected={selectedId === r.placement.id}
           reducedMotion={reducedMotion}
-          onHover={(id) => {
-            setHovered(id);
-            if (interactive) document.body.style.cursor = id ? "pointer" : "";
-          }}
+          onHover={hover}
           onSelect={(id) => onSelect?.(id)}
           onExited={exited}
         />

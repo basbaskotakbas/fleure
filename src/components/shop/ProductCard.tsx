@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
-import type { CollectionItem } from "@/data/collection";
+import { lines, recipeText, type CollectionItem } from "@/data/collection";
 import { formatUSD } from "@/lib/pricing";
 import { useCart } from "@/store/cart";
 
@@ -27,7 +27,8 @@ export function ProductCard({ item, ratio = "aspect-[4/5]", sizes = "(max-width:
     <article className="group relative">
       <div className={`photo-zoom relative overflow-hidden bg-paper ${ratio}`}>
         <Link href={`/collection/${item.slug}`} aria-label={`${item.name}, ${formatUSD(item.price)}`} className="absolute inset-0">
-          <Image src={`${item.photo}.webp`} alt={item.photoAlt} fill sizes={sizes} className="object-cover" priority={priority} />
+          <Image src={`${item.image}-960.webp`} alt={`${item.name}: ${recipeText(item)}`} fill sizes={sizes} className="object-cover transition-opacity duration-700 group-hover:opacity-0" priority={priority} />
+          <Image src={`${item.imageDetail}-960.webp`} alt="" fill sizes={sizes} className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
         </Link>
         <FavoriteButton slug={item.slug} name={item.name} className="absolute right-3 top-3" />
       </div>
@@ -38,7 +39,10 @@ export function ProductCard({ item, ratio = "aspect-[4/5]", sizes = "(max-width:
               {item.name}
             </Link>
           </h3>
-          <p className="mt-2 text-[13.5px] text-muted">{item.line}</p>
+          <p className="mt-2 text-[13.5px] text-muted">{item.tagline}</p>
+          <p className="mt-1 text-[12px] text-muted/80">
+            {item.stems} stems · {item.size.name} · {lines[item.line].name}
+          </p>
         </div>
         <p className="pt-1 text-[15px] font-semibold tabular-nums">{formatUSD(item.price)}</p>
       </div>

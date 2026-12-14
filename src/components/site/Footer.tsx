@@ -9,7 +9,7 @@ export function Footer() {
       <div className="wrap grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
         <div>
           <p className="font-display text-[44px] tracking-[0.16em]">{siteConfig.name}</p>
-          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-ivory/70">{siteConfig.tagline} Bouquets built by you, tied by hand by our florists, delivered the next day.</p>
+          <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-ivory/70">{siteConfig.tagline} Bouquets built by you, tied by hand by our florists.</p>
         </div>
         <nav aria-label="Footer">
           <p className="eyebrow text-ivory/60">Shop</p>
@@ -35,7 +35,7 @@ export function Footer() {
       </div>
       <div className="border-t border-ivory/10">
         <div className="wrap flex flex-col gap-3 py-6 text-[11.5px] leading-relaxed text-ivory/55 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.name}. Prices in US dollars, delivery included in every total.</p>
+          <p>© {new Date().getFullYear()} {siteConfig.name}. Prices in US dollars. Every fee is shown before you order.</p>
           <p className="max-w-3xl md:text-right">{photoCredits}</p>
         </div>
       </div>

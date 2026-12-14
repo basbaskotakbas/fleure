@@ -6,10 +6,15 @@ import { limits, type FlowerId, type PackagingId } from "@/config/pricing";
 import {
   addStem,
   emptyBouquet,
+  normalizeConfig,
   removeOne,
   removeStem,
+  scaleTo,
   setFlowerCount,
+  sizes,
   type BouquetConfig,
+  type CardConfig,
+  type SizeId,
 } from "@/lib/bouquet";
 import { defaultTheme, type ThemeId } from "@/lib/themes";
 
@@ -38,9 +43,9 @@ interface BuilderState {
   setCount: (f: FlowerId, n: number) => void;
   setPackaging: (p: PackagingId) => void;
   setRibbon: (patch: Partial<BouquetConfig["ribbon"]>) => void;
-  setCardEnabled: (on: boolean) => void;
-  setCardMessage: (m: string) => void;
-  setGiftBox: (on: boolean) => void;
+  /** Card options; message and signature typing is not an undo step. */
+  setCard: (patch: Partial<CardConfig>) => void;
+  setSize: (s: SizeId) => void;
   undo: () => void;
   reset: () => void;
   load: (config: BouquetConfig, opts?: { name?: string | null; editingCartId?: string | null; theme?: ThemeId }) => void;
@@ -82,10 +87,16 @@ export const useBuilder = create<BuilderState>()(
         setCount: (f, n) => commit(setFlowerCount(get().config, f, n)),
         setPackaging: (p) => commit({ ...get().config, packaging: p }),
         setRibbon: (patch) => commit({ ...get().config, ribbon: { ...get().config.ribbon, ...patch } }),
-        setCardEnabled: (on) => commit({ ...get().config, card: { ...get().config.card, enabled: on } }),
-        // typing is not an undo step
-        setCardMessage: (m) => set({ config: { ...get().config, card: { enabled: true, message: m.slice(0, limits.maxCardLength) } } }),
-        setGiftBox: (on) => commit({ ...get().config, giftBox: on }),
+        setCard: (patch) => {
+          const card = { ...get().config.card, ...patch };
+          if (patch.message !== undefined) card.message = patch.message.slice(0, limits.maxCardLength);
+          if (patch.signature !== undefined) card.signature = patch.signature.slice(0, limits.maxSignatureLength);
+          const next = { ...get().config, card };
+          const typing = Object.keys(patch).every((k) => k === "message" || k === "signature");
+          if (typing) set({ config: next });
+          else commit(next);
+        },
+        setSize: (id) => commit(scaleTo(get().config, sizes[id].stems)),
         undo: () => {
           const { past } = get();
           if (!past.length) return;
@@ -120,7 +131,18 @@ export const useBuilder = create<BuilderState>()(
     },
     {
       name: "fleure-builder",
-      version: 1,
+      version: 2,
+      // Earlier versions had six flowers, a short card and a gift box: read them into today's shape.
+      migrate: (persisted) => {
+        const p = (persisted ?? {}) as Record<string, unknown>;
+        const list = (v: unknown) => (Array.isArray(v) ? v : []);
+        return {
+          ...p,
+          config: normalizeConfig(p.config),
+          past: list(p.past).map(normalizeConfig),
+          saved: list(p.saved).map((d: Record<string, unknown>) => ({ ...d, config: normalizeConfig(d.config) })),
+        } as never;
+      },
       skipHydration: true,
       partialize: (s) => ({
         config: s.config,

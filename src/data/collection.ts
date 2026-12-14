@@ -1,137 +1,178 @@
 import type { FlowerId, PackagingId, RibbonColorId } from "@/config/pricing";
-import { fromCounts, type BouquetConfig } from "@/lib/bouquet";
+import { defaultCard, fromCounts, type BouquetConfig, type CardConfig } from "@/lib/bouquet";
+import { arrange, bouquetSize } from "@/lib/arrangement";
 import { bouquetPrice } from "@/lib/pricing";
 import type { ThemeId } from "@/lib/themes";
+import { availability, flowers } from "./flowers";
 
 export const occasions = ["Birthday", "Anniversary", "Romance", "Wedding", "Thank You", "Just Because"] as const;
 export type Occasion = (typeof occasions)[number];
 
+export const lines = {
+  rose: { name: "The Rose Collection", note: "Roses alone, from eleven stems to a hundred and fifty-one." },
+  signature: { name: "Signature Collection", note: "Our florists' own compositions, each built around one feeling." },
+  seasonal: { name: "Seasonal Collection", note: "White, frost and evergreen: bouquets for the cold months." },
+  grand: { name: "Grand Luxury", note: "Our largest compositions, for the moments that deserve them." },
+} as const;
+export type LineId = keyof typeof lines;
+
+/** The set each bouquet is photographed on (see public/img/sets). */
+export type SetId = "marble" | "velvet" | "silk" | "stone" | "arches" | "salon" | "studio" | "winter" | "night" | "gallery" | "blush" | "linen";
+
 export interface CollectionItem {
   slug: string;
   name: string;
-  line: string;
+  line: LineId;
+  /** One line under the name. */
+  tagline: string;
   description: string;
-  size: string;
   occasions: Occasion[];
-  photo: string;
-  photoAlt: string;
   theme: ThemeId;
+  set: SetId;
   config: BouquetConfig;
+  stems: number;
+  size: { name: string; widthCm: number };
   /** In cents, always equal to the recipe's price (checked by the test suite). */
   price: number;
+  /** False when a flower in the recipe is out of season this month (the florist confirms or substitutes). */
+  inSeason: boolean;
+  /** Rendered photographs of this exact composition. */
+  image: string;
+  imageTop: string;
+  imageDetail: string;
 }
 
 interface Recipe {
   slug: string;
   name: string;
-  line: string;
+  line: LineId;
+  tagline: string;
   description: string;
-  size: string;
   occasions: Occasion[];
-  photo: string;
-  photoAlt: string;
   theme: ThemeId;
+  set: SetId;
   counts: Partial<Record<FlowerId, number>>;
   packaging: PackagingId;
   ribbon: RibbonColorId | null;
-  card?: string;
-  giftBox?: boolean;
+  card?: Partial<CardConfig>;
 }
 
 const recipes: Recipe[] = [
+  // The Rose Collection
   {
-    slug: "eternal-love",
-    name: "Eternal Love",
-    line: "Ten red roses, wrapped in ivory",
-    description:
-      "Ten long-stemmed red roses gathered into a tight, high dome and wrapped in our layered ivory sheet. A card is included for your words.",
-    size: "Medium · about 35 cm across",
-    occasions: ["Romance", "Anniversary"],
-    photo: "/img/photo-f126641125",
-    photoAlt: "A deep red rose held in a hand",
-    theme: "blush",
-    counts: { "red-rose": 10 },
-    packaging: "signature",
-    ribbon: "champagne",
-    card: "With love",
+    slug: "eleven-red-roses", name: "11 Red Roses", line: "rose", tagline: "Eleven long stems, wrapped in blush",
+    description: "Eleven velvet red roses gathered into a tight dome. The simplest way to say it, said beautifully.",
+    occasions: ["Romance", "Anniversary", "Birthday"], theme: "blush", set: "blush",
+    counts: { "red-rose": 11 }, packaging: "matte", ribbon: "burgundy",
   },
   {
-    slug: "soft-morning",
-    name: "Soft Morning",
-    line: "Peonies, tulips and white roses",
-    description:
-      "A light, airy mix of blush tulips, two full peonies and cream roses. Loose and natural, as if just picked.",
-    size: "Medium · about 38 cm across",
-    occasions: ["Birthday", "Thank You", "Just Because"],
-    photo: "/img/photo-f61811544",
-    photoAlt: "Pale pink peonies against a grey wall",
-    theme: "daylight",
-    counts: { tulip: 4, "pink-peony": 2, "white-rose": 2 },
-    packaging: "matte",
-    ribbon: "blush",
+    slug: "twenty-five-red-roses", name: "25 Red Roses", line: "rose", tagline: "A full armful of red",
+    description: "Twenty-five red roses in our layered ivory wrap: generous, classic and impossible to overlook.",
+    occasions: ["Romance", "Anniversary"], theme: "blush", set: "marble",
+    counts: { "red-rose": 25 }, packaging: "signature", ribbon: "champagne",
   },
   {
-    slug: "midnight-romance",
-    name: "Midnight Romance",
-    line: "Red roses, lilies, ivory hydrangea",
-    description:
-      "Nine red roses set against white lilies and two ivory hydrangeas. Dramatic in low light, with a card for an evening message.",
-    size: "Large · about 45 cm across",
-    occasions: ["Romance", "Anniversary"],
-    photo: "/img/photo-f70213700",
-    photoAlt: "Dusky roses in low light",
-    theme: "midnight",
-    counts: { "red-rose": 9, lily: 2, hydrangea: 2 },
-    packaging: "matte",
-    ribbon: "midnight",
-    card: "Tonight and always",
+    slug: "fifty-one-red-roses", name: "51 Red Roses", line: "rose", tagline: "A grand gesture, hand-tied",
+    description: "Fifty-one red roses spiralled by hand into a wide, even dome. Carried in two arms, remembered for years.",
+    occasions: ["Romance", "Anniversary"], theme: "midnight", set: "velvet",
+    counts: { "red-rose": 51 }, packaging: "signature", ribbon: "champagne",
   },
   {
-    slug: "winter-poetry",
-    name: "Winter Poetry",
-    line: "White roses, hydrangea and lilies",
-    description:
-      "An all-white winter bouquet: six cream roses, two hydrangeas and two lilies, finished with a sage ribbon.",
-    size: "Large · about 42 cm across",
-    occasions: ["Wedding", "Thank You", "Just Because"],
-    photo: "/img/photo-f112795716",
-    photoAlt: "Cream roses with small white flowers",
-    theme: "winter",
-    counts: { "white-rose": 6, hydrangea: 2, lily: 2 },
-    packaging: "matte",
-    ribbon: "sage",
+    slug: "one-hundred-one-red-roses", name: "101 Red Roses", line: "rose", tagline: "One hundred and one, every one counted",
+    description: "One hundred and one red roses, each placed by our florists into a deep, perfect dome. A declaration.",
+    occasions: ["Romance", "Anniversary"], theme: "midnight", set: "salon",
+    counts: { "red-rose": 101 }, packaging: "velvet", ribbon: "champagne",
   },
   {
-    slug: "pure-elegance",
-    name: "Pure Elegance",
-    line: "White roses and lilies",
-    description:
-      "Six white roses and two lilies in our signature wrap. Quiet and clean, for a thank you or a new beginning.",
-    size: "Medium · about 36 cm across",
-    occasions: ["Wedding", "Thank You", "Birthday"],
-    photo: "/img/photo-f2408336",
-    photoAlt: "A pale bouquet with roses and hydrangea in a glass vase",
-    theme: "daylight",
-    counts: { "white-rose": 6, lily: 2 },
-    packaging: "signature",
-    ribbon: "ivory",
-    card: "Thank you",
+    slug: "one-hundred-fifty-one-red-roses", name: "151 Red Roses", line: "rose", tagline: "Our largest rose bouquet",
+    description: "One hundred and fifty-one red roses. Delivered by two of our team, because it takes two to carry.",
+    occasions: ["Romance", "Anniversary"], theme: "midnight", set: "arches",
+    counts: { "red-rose": 151 }, packaging: "velvet", ribbon: "champagne",
   },
   {
-    slug: "signature-bloom",
-    name: "Signature Bloom",
-    line: "Our fullest bouquet, fourteen stems",
-    description:
-      "Four peonies, five lilies, two hydrangeas and three red roses: the generous, layered bouquet our florists are known for.",
-    size: "Large · about 50 cm across",
-    occasions: ["Birthday", "Anniversary", "Wedding"],
-    photo: "/img/photo-f102818024",
-    photoAlt: "Pink and red peonies in a vase by a window",
-    theme: "blush",
-    counts: { "pink-peony": 4, lily: 5, hydrangea: 2, "red-rose": 3 },
-    packaging: "signature",
-    ribbon: "champagne",
-    card: "",
+    slug: "one-hundred-one-white-roses", name: "101 White Roses", line: "rose", tagline: "A hundred and one white roses",
+    description: "A cloud of white: one hundred and one roses for a wedding, a new beginning or a promise kept.",
+    occasions: ["Wedding", "Anniversary", "Romance"], theme: "daylight", set: "gallery",
+    counts: { "white-rose": 101 }, packaging: "signature", ribbon: "ivory",
+  },
+  // Signature Collection
+  {
+    slug: "parisian-romance", name: "Parisian Romance", line: "signature", tagline: "Garden roses, peonies, eucalyptus",
+    description: "Cupped garden roses and full peonies loosened with silver eucalyptus, the way a Paris florist would tie them on a Saturday morning.",
+    occasions: ["Romance", "Birthday", "Anniversary"], theme: "blush", set: "salon",
+    counts: { "garden-rose": 7, "pink-peony": 4, eucalyptus: 5 }, packaging: "matte", ribbon: "blush",
+    card: { enabled: true, paper: "blush", script: "parisian", ink: "burgundy" },
+  },
+  {
+    slug: "soft-whisper", name: "Soft Whisper", line: "signature", tagline: "White roses, ranunculus, lisianthus",
+    description: "Every shade of white, from cream rose to green-eyed ranunculus to silk lisianthus. Quiet, layered and luminous.",
+    occasions: ["Wedding", "Thank You", "Just Because"], theme: "daylight", set: "linen",
+    counts: { "white-rose": 7, "white-ranunculus": 7, lisianthus: 5 }, packaging: "signature", ribbon: "ivory",
+  },
+  {
+    slug: "midnight-desire", name: "Midnight Desire", line: "signature", tagline: "Burgundy roses, calla lilies, ruscus",
+    description: "Wine-dark roses and sculpted white callas against glossy ruscus, wrapped in midnight velvet paper. For the evening.",
+    occasions: ["Romance", "Anniversary"], theme: "midnight", set: "night",
+    counts: { "burgundy-rose": 9, "calla-lily": 5, ruscus: 5 }, packaging: "velvet", ribbon: "burgundy",
+    card: { enabled: true, paper: "midnight", script: "royal", ink: "gold", envelope: "midnight", seal: "gold" },
+  },
+  {
+    slug: "royal-elegance", name: "Royal Elegance", line: "signature", tagline: "Orchids, white roses, hydrangea",
+    description: "White moth orchids rise over white roses and hydrangea: a composition with the poise of a grand hotel lobby.",
+    occasions: ["Wedding", "Anniversary", "Thank You"], theme: "daylight", set: "marble",
+    counts: { "white-orchid": 3, "white-rose": 9, hydrangea: 3 }, packaging: "signature", ribbon: "champagne",
+  },
+  {
+    slug: "pink-reverie", name: "Pink Reverie", line: "signature", tagline: "Peonies, spray roses, gypsophila",
+    description: "Pink peonies and clusters of spray roses floating in a cloud of gypsophila. Sweet, airy, a little dreamy.",
+    occasions: ["Birthday", "Just Because", "Romance"], theme: "blush", set: "blush",
+    counts: { "pink-peony": 5, "spray-rose": 6, gypsophila: 5 }, packaging: "matte", ribbon: "blush",
+  },
+  {
+    slug: "golden-hour", name: "Golden Hour", line: "signature", tagline: "Peach roses, ranunculus, freesia",
+    description: "Apricot roses, rose-pink ranunculus and arching yellow freesia: the warm light of late afternoon, tied by hand.",
+    occasions: ["Birthday", "Thank You", "Just Because"], theme: "daylight", set: "studio",
+    counts: { "peach-rose": 8, "pink-ranunculus": 6, freesia: 5 }, packaging: "classic", ribbon: "champagne",
+  },
+  // Seasonal Collection
+  {
+    slug: "winter-poetry", name: "Winter Poetry", line: "seasonal", tagline: "White roses, white hydrangea, fir",
+    description: "White roses and white hydrangea framed with fresh fir: a quiet winter evening in a bouquet.",
+    occasions: ["Wedding", "Thank You", "Just Because"], theme: "winter", set: "winter",
+    counts: { "white-rose": 9, hydrangea: 3, "seasonal-greenery": 6 }, packaging: "matte", ribbon: "sage",
+  },
+  {
+    slug: "first-snow", name: "First Snow", line: "seasonal", tagline: "White tulips, ranunculus, gypsophila",
+    description: "White tulips and ranunculus in a drift of gypsophila, as light as the first snow of the year.",
+    occasions: ["Just Because", "Thank You", "Birthday"], theme: "winter", set: "stone",
+    counts: { "white-tulip": 10, "white-ranunculus": 6, gypsophila: 4 }, packaging: "signature", ribbon: "ivory",
+  },
+  {
+    slug: "winter-romance", name: "Winter Romance", line: "seasonal", tagline: "Burgundy and white roses, eucalyptus",
+    description: "Burgundy and white roses side by side, softened with silver eucalyptus. Warmth for the longest nights.",
+    occasions: ["Romance", "Anniversary"], theme: "winter", set: "velvet",
+    counts: { "burgundy-rose": 7, "white-rose": 7, eucalyptus: 5 }, packaging: "velvet", ribbon: "champagne",
+  },
+  {
+    slug: "frosted-elegance", name: "Frosted Elegance", line: "seasonal", tagline: "White orchids, calla lilies, ruscus",
+    description: "White orchids and calla lilies with glossy ruscus: cool, sculptural, as clear as frost on glass.",
+    occasions: ["Wedding", "Thank You"], theme: "winter", set: "gallery",
+    counts: { "white-orchid": 3, "calla-lily": 7, ruscus: 5 }, packaging: "signature", ribbon: "ivory",
+  },
+  // Grand Luxury
+  {
+    slug: "the-grand-gesture", name: "The Grand Gesture", line: "grand", tagline: "Garden roses, white roses, hydrangea, eucalyptus",
+    description: "Seventy-two stems of garden roses, white roses and hydrangea, collared in eucalyptus. Made for a proposal, an opening night, a thank-you that cannot be small.",
+    occasions: ["Romance", "Wedding", "Anniversary"], theme: "daylight", set: "arches",
+    counts: { "garden-rose": 31, "white-rose": 25, hydrangea: 6, eucalyptus: 10 }, packaging: "signature", ribbon: "champagne",
+    card: { enabled: true, paper: "champagne", script: "elegant" },
+  },
+  {
+    slug: "eternal-love", name: "Eternal Love", line: "grand", tagline: "Eighty-one roses, red into burgundy",
+    description: "Sixty-one red roses deepening to twenty burgundy roses at the rim, in midnight velvet paper with a sealed card. Our love letter in flowers.",
+    occasions: ["Romance", "Anniversary"], theme: "midnight", set: "night",
+    counts: { "red-rose": 61, "burgundy-rose": 20 }, packaging: "velvet", ribbon: "champagne",
+    card: { enabled: true, message: "Forever", paper: "midnight", script: "elegant", ink: "gold", envelope: "midnight", seal: "gold" },
   },
 ];
 
@@ -146,22 +187,34 @@ export const collection: CollectionItem[] = recipes.map((r) => {
     ...fromCounts(r.counts, idsFrom(r.slug)),
     packaging: r.packaging,
     ribbon: { enabled: r.ribbon !== null, color: r.ribbon ?? "champagne" },
-    card: { enabled: r.card !== undefined, message: r.card ?? "" },
-    giftBox: r.giftBox ?? false,
+    card: { ...defaultCard(), ...r.card },
   };
+  const size = bouquetSize(arrange(config.stems));
   return {
     slug: r.slug,
     name: r.name,
     line: r.line,
+    tagline: r.tagline,
     description: r.description,
-    size: r.size,
     occasions: r.occasions,
-    photo: r.photo,
-    photoAlt: r.photoAlt,
     theme: r.theme,
+    set: r.set,
     config,
+    stems: config.stems.length,
+    size: { name: size.name, widthCm: size.widthCm },
     price: bouquetPrice(config).total,
+    inSeason: (Object.keys(r.counts) as FlowerId[]).every((f) => availability(f).inSeason),
+    image: `/img/bouquets/${r.slug}`,
+    imageTop: `/img/bouquets/${r.slug}-top`,
+    imageDetail: `/img/bouquets/${r.slug}-detail`,
   };
 });
 
 export const findItem = (slug: string) => collection.find((c) => c.slug === slug);
+
+/** The composition in words, e.g. "7 Garden Roses, 4 Pink Peonies, 5 Eucalyptus stems". */
+export const recipeText = (c: Pick<CollectionItem, "config">) => {
+  const counts: Partial<Record<FlowerId, number>> = {};
+  for (const s of c.config.stems) counts[s.flower] = (counts[s.flower] ?? 0) + 1;
+  return (Object.entries(counts) as [FlowerId, number][]).map(([f, n]) => `${n} ${n === 1 ? flowers[f].name : flowers[f].plural}`).join(", ");
+};

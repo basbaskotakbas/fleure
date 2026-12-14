@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/useNear";
 import { ArrowRight } from "lucide-react";
 import { fromCounts, type BouquetConfig } from "@/lib/bouquet";
 import { defaultTheme, themes, type ThemeId } from "@/lib/themes";
@@ -14,8 +15,6 @@ const heroBouquet = (): BouquetConfig => {
     ...fromCounts({ "white-rose": 5, "red-rose": 4, hydrangea: 2, lily: 3, "pink-peony": 2 }, () => ++n),
     packaging: "signature",
     ribbon: { enabled: true, color: "champagne" },
-    card: { enabled: false, message: "" },
-    giftBox: false,
   };
 };
 
@@ -24,7 +23,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const config = useMemo(() => heroBouquet(), []);
   const [theme, setTheme] = useState<ThemeId>("daylight");
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the season is read from the visitor's clock
   useEffect(() => setTheme(defaultTheme()), []);
   const winter = theme === "winter";
@@ -39,20 +38,22 @@ export function Hero() {
       <div className="relative grid min-h-[100svh] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <div className="wrap relative z-10 order-2 flex flex-col justify-center pb-14 pt-6 lg:order-none lg:col-start-1 lg:max-w-none lg:pb-16 lg:pl-[max(clamp(20px,4vw,56px),calc((100vw-1360px)/2+clamp(20px,4vw,56px)))] lg:pr-0 lg:pt-[calc(var(--header-h)+40px)]">
           <motion.p {...enter(0.05)} className="eyebrow text-charcoal/70">
-            {winter ? "Winter edition · " : ""}Next-day delivery
+            {winter ? "Winter edition · " : ""}Fleuré flower atelier
           </motion.p>
           <motion.h1 {...enter(0.15)} id="hero-h" className="font-display mt-5 text-[clamp(52px,7.4vw,112px)]">
-            Flowers that <em className="italic text-champagne-deep">speak</em> for you.
+            More than flowers.
+            <br />
+            <em className="italic text-champagne-deep">A feeling.</em>
           </motion.h1>
           <motion.p {...enter(0.3)} className="mt-6 max-w-[440px] text-[16px] leading-relaxed text-charcoal/80">
-            Every flower tells a story. Create yours: choose each stem, turn your bouquet in 3D and see the price as it grows. From $5 a stem.
+            Thoughtfully composed. Beautifully delivered. Choose from eighteen bouquets, or compose your own from 41 flowers in 3D, stem by stem.
           </motion.p>
           <motion.div {...enter(0.42)} className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <Link href="/builder" className="btn btn-primary group">
-              Create your bouquet <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.6} />
+            <Link href="/collection" className="btn btn-primary group">
+              Explore the collection <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={1.6} />
             </Link>
-            <Link href="/collection" className="btn btn-quiet">
-              Explore the collection
+            <Link href="/builder" className="btn btn-quiet">
+              Create your own bouquet
             </Link>
           </motion.div>
         </div>

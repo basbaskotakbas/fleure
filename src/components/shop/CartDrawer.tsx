@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { limits } from "@/config/pricing";
 import { findItem } from "@/data/collection";
-import { bouquetPrice, formatUSD, orderTotals } from "@/lib/pricing";
+import { bouquetPrice, formatUSD } from "@/lib/pricing";
 import { buildWhatsAppMessage } from "@/lib/whatsapp";
 import { useBuilder } from "@/store/builder";
 import { useCart, type CartItem } from "@/store/cart";
@@ -16,6 +16,7 @@ import { WhatsAppIcon, WhatsAppLink } from "../site/WhatsApp";
 import { BouquetThumb } from "./BouquetThumb";
 import { summarize } from "./BouquetSummary";
 import { Quantity } from "./Quantity";
+import { Totals } from "./Totals";
 
 export function CartLine({ item, compact = false, onEdit }: { item: CartItem; compact?: boolean; onEdit?: () => void }) {
   const { setQuantity, remove } = useCart.getState();
@@ -26,7 +27,7 @@ export function CartLine({ item, compact = false, onEdit }: { item: CartItem; co
     <li className="flex gap-4 border-b border-line py-5">
       <div className="relative h-24 w-20 shrink-0 overflow-hidden bg-paper">
         {preset ? (
-          <Image src={`${preset.photo}-500.webp`} alt="" fill sizes="80px" className="object-cover" />
+          <Image src={`${preset.image}-500.webp`} alt="" fill sizes="80px" className="object-cover" />
         ) : (
           <BouquetThumb config={item.config} className="h-full w-full p-1.5" title={`${item.name} preview`} />
         )}
@@ -64,10 +65,9 @@ export function useEditCartItem() {
 }
 
 export function CartDrawer() {
-  const { items, open, setOpen } = useCart();
+  const { items, open, setOpen, delivery } = useCart();
   const close = useRef<HTMLButtonElement>(null);
   const edit = useEditCartItem();
-  const totals = orderTotals(items);
 
   useEffect(() => {
     if (!open) return;
@@ -123,31 +123,13 @@ export function CartDrawer() {
                   ))}
                 </ul>
                 <div className="border-t border-line px-6 pb-6 pt-4">
-                  <dl className="space-y-1.5 text-[14px]">
-                    <div className="flex justify-between">
-                      <dt className="text-muted">Bouquets</dt>
-                      <dd className="tabular-nums">{formatUSD(totals.subtotal)}</dd>
-                    </div>
-                    {totals.discount > 0 && (
-                      <div className="flex justify-between">
-                        <dt className="text-muted">Discount</dt>
-                        <dd className="tabular-nums">−{formatUSD(totals.discount)}</dd>
-                      </div>
-                    )}
-                    <div className="flex justify-between">
-                      <dt className="text-muted">Delivery</dt>
-                      <dd className="tabular-nums">{formatUSD(totals.delivery)}</dd>
-                    </div>
-                    <div className="flex justify-between border-t border-line pt-3 text-[16px] font-semibold">
-                      <dt>Total</dt>
-                      <dd className="tabular-nums">{formatUSD(totals.total)}</dd>
-                    </div>
-                  </dl>
+                  <Totals items={items} delivery={delivery} />
+                  <p className="mt-2 text-[12px] text-muted">Delivery method and date are chosen at checkout.</p>
                   <div className="mt-5 grid gap-2.5">
                     <Link href="/checkout" onClick={() => setOpen(false)} className="btn btn-primary w-full">
                       Go to checkout
                     </Link>
-                    <WhatsAppLink message={buildWhatsAppMessage({ items })} className="btn btn-quiet w-full">
+                    <WhatsAppLink message={buildWhatsAppMessage({ items, delivery })} className="btn btn-quiet w-full">
                       <WhatsAppIcon /> Order via WhatsApp
                     </WhatsAppLink>
                   </div>

@@ -5,12 +5,24 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Placement } from "@/lib/arrangement";
 import { headRadius, rand } from "@/lib/arrangement";
-import { flowerGeometry, stemGeometry, VARIANTS } from "@/three/geometry";
-import { materials } from "@/three/materials";
+import { stemGeometry } from "@/three/geometry";
+import { flowerGeometry, VARIANTS } from "@/three/species";
+import { materials, petalMaterial } from "@/three/materials";
+import { flowers } from "@/data/flowers";
+import type { FlowerId } from "@/config/pricing";
 
 const UP = new THREE.Vector3(0, 1, 0);
 const noRaycast = () => null;
-const stemRadius = { "red-rose": 0.0042, "white-rose": 0.0042, "pink-peony": 0.0048, tulip: 0.0062, hydrangea: 0.0058, lily: 0.005 } as const;
+export const stemRadius = (f: FlowerId) => (flowers[f].role === "greenery" ? 0.0028 : 0.0032 + flowers[f].head * 0.025);
+
+/** Stem frame and head rotation for a placement (shared with the instanced renderer). */
+export function placementFrame(p: Placement) {
+  const pos = new THREE.Vector3(...p.position);
+  const qStem = new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(...p.stemDirection));
+  const qFace = new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(...p.direction));
+  const qHead = qStem.clone().invert().multiply(qFace).multiply(new THREE.Quaternion().setFromAxisAngle(UP, p.twist));
+  return { pos, qStem, qHead };
+}
 
 interface Props {
   placement: Placement;
@@ -33,14 +45,7 @@ export function FlowerModel({ placement, seed, exiting, interactive, hovered, se
   const mats = materials();
   const anim = useRef({ born: -1, exitAt: -1, done: false, scale: 0 });
 
-  const targets = useMemo(() => {
-    const pos = new THREE.Vector3(...placement.position);
-    const stemDir = new THREE.Vector3(...placement.stemDirection);
-    const qStem = new THREE.Quaternion().setFromUnitVectors(UP, stemDir);
-    const qFace = new THREE.Quaternion().setFromUnitVectors(UP, new THREE.Vector3(...placement.direction));
-    const qHead = qStem.clone().invert().multiply(qFace).multiply(new THREE.Quaternion().setFromAxisAngle(UP, placement.twist));
-    return { pos, qStem, qHead };
-  }, [placement]);
+  const targets = useMemo(() => placementFrame(placement), [placement]);
 
   // First frame: start above the bouquet, tiny, then fly into place.
   useEffect(() => {
@@ -84,7 +89,7 @@ export function FlowerModel({ placement, seed, exiting, interactive, hovered, se
     else a.scale += (target - a.scale) * (1 - Math.exp(-dt * (exiting ? 9 : 6)));
     g.scale.setScalar(Math.max(a.scale, 0.0001));
     if (stem.current) {
-      const r = stemRadius[placement.flower];
+      const r = stemRadius(placement.flower);
       stem.current.scale.set(r, placement.stemLength / Math.max(a.scale, 0.3), r);
     }
     if (exiting && !a.done && (a.scale < 0.02 || t - a.exitAt > 1)) {
@@ -93,12 +98,12 @@ export function FlowerModel({ placement, seed, exiting, interactive, hovered, se
     }
   });
 
-  const proxyR = headRadius[placement.flower] * 0.9;
+  const proxyR = headRadius(placement.flower) * 0.9;
 
   return (
     <group ref={group} dispose={null}>
       <group ref={head}>
-        <mesh geometry={geo.petals} material={mats.petals[placement.flower]} castShadow receiveShadow raycast={noRaycast} />
+        <mesh geometry={geo.petals} material={petalMaterial(placement.flower)} castShadow receiveShadow raycast={noRaycast} />
         {geo.accent && <mesh geometry={geo.accent} material={mats.accent} raycast={noRaycast} />}
         {geo.green && <mesh geometry={geo.green} material={mats.green} raycast={noRaycast} />}
         {interactive && !exiting && (

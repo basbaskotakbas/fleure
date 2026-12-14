@@ -7,6 +7,7 @@ const wrapTone: Record<keyof typeof packagingOptions, string> = {
   classic: "#B68E67",
   matte: "#D5BDB7",
   signature: "#EFE8DC",
+  velvet: "#1A2238",
 };
 
 /**
@@ -24,11 +25,11 @@ export function BouquetThumb({ config, className = "", title }: { config: Bouque
         const f = flowers[p.flower];
         const x = p.position[0] * scale;
         const y = p.position[2] * scale;
-        const r = (p.flower === "hydrangea" ? 0.1 : p.flower === "pink-peony" || p.flower === "lily" ? 0.082 : p.flower === "tulip" ? 0.05 : 0.064) * scale;
+        const r = f.head * (f.role === "greenery" ? 0.6 : 1) * scale;
         return (
           <g key={p.id} transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}>
             <circle r={r} fill={f.swatch} stroke="rgba(36,36,36,0.18)" strokeWidth={0.4} />
-            {p.flower === "lily" ? (
+            {p.flower === "lily" || p.flower === "oriental-lily" ? (
               [0, 1, 2, 3, 4, 5].map((k) => (
                 <ellipse key={k} rx={r * 0.18} ry={r * 0.9} fill={f.swatch} stroke="rgba(36,36,36,0.12)" strokeWidth={0.3} transform={`rotate(${k * 60})`} />
               ))

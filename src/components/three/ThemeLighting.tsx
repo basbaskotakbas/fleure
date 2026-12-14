@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { themes, type ThemeId } from "@/lib/themes";
+import { Backdrop } from "./Backdrop";
 
 interface Props {
   theme: ThemeId;
@@ -101,6 +102,7 @@ export function ThemeLighting({ theme, shadows, floorY, background = true }: Pro
       />
       <directionalLight ref={rim} />
       <directionalLight ref={fill} position={[0, 1.2, 3]} />
+      {background && <Backdrop theme={theme} floorY={floorY} />}
       <mesh rotation-x={-Math.PI / 2} position={[0, floorY, 0]} receiveShadow>
         <planeGeometry args={[8, 8]} />
         <shadowMaterial ref={shadowMat} transparent opacity={0.2} />

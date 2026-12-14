@@ -3,8 +3,8 @@ import Link from "next/link";
 import { CollectionGrid } from "@/components/shop/CollectionGrid";
 
 export const metadata: Metadata = {
-  title: "The collection: six bouquets to send or customise",
-  description: "Six hand-tied bouquets from $65, for birthdays, anniversaries, weddings and thank-yous. Order as they are or customise each stem in 3D.",
+  title: "The collection: 18 hand-tied bouquets to send or customise",
+  description: "Eighteen hand-tied bouquets, from 11 red roses to 151, signature compositions and winter flowers. Order as they are or change every stem in the 3D builder.",
   alternates: { canonical: "/collection" },
 };
 
@@ -18,7 +18,7 @@ export default function CollectionPage() {
             <h1 className="font-display mt-4 text-[clamp(48px,7vw,104px)]">Bouquets for every reason.</h1>
           </div>
           <p className="text-[15px] leading-relaxed text-charcoal/80 md:pb-4">
-            Order any bouquet as it is, or open it in the <Link href="/builder" className="link-draw font-medium">3D builder</Link> to change the flowers, the wrap or the card. Delivery is $10 on every order.
+            Eighteen bouquets, each with an exact recipe. Order one as it is, or open it in the <Link href="/builder" className="link-draw font-medium">3D builder</Link> to change the flowers, the wrap or the card. Delivery from $10, or collect it free from the studio.
           </p>
         </div>
         <div className="mt-14">

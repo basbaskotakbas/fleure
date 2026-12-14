@@ -9,11 +9,14 @@ const vertex = /* glsl */ `
   attribute float aSize;
   attribute float aSpeed;
   attribute float aPhase;
+  attribute float aBlur;
   uniform float uTime;
   uniform float uHeight;
   uniform float uScale;
   varying float vFade;
+  varying float vBlur;
   void main() {
+    vBlur = aBlur;
     vec3 p = position;
     float h = uHeight;
     p.y = mod(p.y - uTime * aSpeed + h * 0.5, h) - h * 0.5;
@@ -21,7 +24,8 @@ const vertex = /* glsl */ `
     p.z += cos(uTime * 0.23 + aPhase) * 0.05;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = aSize * uScale / -mv.z;
+    // out-of-focus flakes are drawn larger and softer, as a lens would
+    gl_PointSize = aSize * (1.0 + aBlur * 1.6) * uScale / -mv.z;
     vFade = smoothstep(h * 0.5, h * 0.32, abs(p.y));
   }
 `;
@@ -30,9 +34,10 @@ const fragment = /* glsl */ `
   uniform float uOpacity;
   uniform vec3 uColor;
   varying float vFade;
+  varying float vBlur;
   void main() {
     float d = length(gl_PointCoord - 0.5);
-    float a = smoothstep(0.5, 0.05, d);
+    float a = smoothstep(0.5, mix(0.3, 0.0, vBlur), d) * mix(1.0, 0.38, vBlur);
     gl_FragColor = vec4(uColor, a * uOpacity * vFade);
   }
 `;
@@ -56,15 +61,19 @@ export function WinterParticles({ active, count, reducedMotion }: Props) {
     const sizes = new Float32Array(count);
     const speeds = new Float32Array(count);
     const phases = new Float32Array(count);
+    const blur = new Float32Array(count);
     for (let i = 0; i < count; i++) {
-      const front = rand(i, 1) < 0.08;
-      let x = (rand(i, 2) - 0.5) * 6;
-      const z = front ? 0.35 + rand(i, 3) * 0.4 : -0.7 - rand(i, 3) * 4.5;
-      if (front && Math.abs(x) < 0.75) x = Math.sign(x || 1) * (0.75 + rand(i, 4) * 0.8);
+      // Most snow falls between the bouquet and the set behind it; a few flakes pass close to the lens, at the sides.
+      const front = rand(i, 1) < 0.07;
+      let x = (rand(i, 2) - 0.5) * 5;
+      const z = front ? 0.45 + rand(i, 3) * 0.5 : -0.35 - Math.pow(rand(i, 3), 0.8) * 1.9;
+      if (front && Math.abs(x) < 0.8) x = Math.sign(x || 1) * (0.8 + rand(i, 4) * 0.8);
       pos.set([x, (rand(i, 5) - 0.5) * 4, z], i * 3);
-      const far = z < -2.5;
-      sizes[i] = (front ? 7 : far ? 5 : 6) * (0.6 + rand(i, 6) * 0.7);
-      speeds[i] = 0.07 + rand(i, 7) * 0.09;
+      const depth = Math.min(1, Math.abs(z) / 1.6);
+      blur[i] = front ? 1 : depth;
+      sizes[i] = (front ? 9 : 4.5) * (0.45 + Math.pow(rand(i, 6), 2) * 1.3);
+      // nearer flakes cross the frame faster (parallax)
+      speeds[i] = (0.05 + rand(i, 7) * 0.07) * (front ? 1.8 : 1.15 - depth * 0.45);
       phases[i] = rand(i, 8) * 6.28;
     }
     const g = new THREE.BufferGeometry();
@@ -72,6 +81,7 @@ export function WinterParticles({ active, count, reducedMotion }: Props) {
     g.setAttribute("aSize", new THREE.BufferAttribute(sizes, 1));
     g.setAttribute("aSpeed", new THREE.BufferAttribute(speeds, 1));
     g.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
+    g.setAttribute("aBlur", new THREE.BufferAttribute(blur, 1));
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 10);
     return g;
   }, [count]);

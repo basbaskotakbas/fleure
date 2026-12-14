@@ -19,7 +19,7 @@ export const siteConfig = {
   /** PLACEHOLDER contact details: replace with the shop's real ones. */
   email: "hello@fleure.example",
   studio: "Studio address to be announced",
-  hours: "Orders by 2 pm are delivered the next day",
+  hours: "Delivery slots are confirmed by the florist on WhatsApp",
   instagram: "", // add the profile URL once the account exists
 } as const;
 

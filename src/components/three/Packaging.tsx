@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { ribbonColors, type PackagingId } from "@/config/pricing";
-import { BIND_Y, type Arrangement } from "@/lib/arrangement";
+import { BIND_Y, wrapMouth, type Arrangement } from "@/lib/arrangement";
 import type { BouquetConfig } from "@/lib/bouquet";
 import { materials } from "@/three/materials";
 import { buildWrap, wrapRadius, type WrapShape } from "@/three/wrap";
@@ -75,10 +75,11 @@ export function Packaging({ config, arrangement, reducedMotion }: Props) {
   // Target size: the rim sits just under the outer ring of blooms.
   const target = useMemo(() => {
     const { placements, radius } = arrangement;
-    const rim = placements.filter((p) => Math.hypot(p.position[0], p.position[2]) > radius * 0.55);
+    const rim = placements.filter((p) => p.role !== "greenery" && Math.hypot(p.position[0], p.position[2]) > radius * 0.5);
     const rimY = rim.length ? Math.min(...rim.map((p) => p.position[1])) : arrangement.topY - 0.1;
-    const top = Math.min(rimY - 0.025, arrangement.topY - 0.08);
-    return { sx: Math.max(0.42, (radius * 0.64 + 0.03) / CANON.rTop), sy: Math.max(0.4, (top - BOTTOM) / (CANON.topY - BOTTOM)), r: radius };
+    // Low enough that the outer blooms show whole, as in a hand-tied bouquet.
+    const top = Math.min(rimY - 0.06, arrangement.topY - 0.1);
+    return { sx: Math.max(0.42, wrapMouth(radius) / CANON.rTop), sy: Math.max(0.4, (top - BOTTOM) / (CANON.topY - BOTTOM)), r: radius };
   }, [arrangement]);
 
   useFrame((_, dt) => {
@@ -119,19 +120,6 @@ export function Packaging({ config, arrangement, reducedMotion }: Props) {
           ))}
         </group>
       </group>
-      {config.giftBox && (
-        <group position={[0, FLOOR_Y, 0]}>
-          <mesh position={[0, 0.08, 0]} material={mats.box} castShadow receiveShadow>
-            <cylinderGeometry args={[0.17, 0.17, 0.16, 48, 1, true]} />
-          </mesh>
-          <mesh position={[0, 0.0015, 0]} rotation-x={-Math.PI / 2} material={mats.box}>
-            <circleGeometry args={[0.17, 48]} />
-          </mesh>
-          <mesh position={[0, 0.145, 0]} material={mats.boxBand}>
-            <cylinderGeometry args={[0.1715, 0.1715, 0.012, 48, 1, true]} />
-          </mesh>
-        </group>
-      )}
     </group>
   );
 }

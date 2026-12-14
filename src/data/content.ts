@@ -9,7 +9,7 @@ export const trust = [
   },
   {
     title: "Delivery",
-    text: "Courier delivery is a flat $10 on every order. Choose a date from tomorrow onward and a morning, afternoon or evening window.",
+    text: "Standard $10, Scheduled $15, Express $20, Premium Surprise $25, or collect it free from the studio. The florist confirms every slot before your order is final.",
   },
   {
     title: "Replacements",
@@ -79,16 +79,24 @@ export const sampleReviews: Review[] = [
 
 export const faq = [
   {
+    q: "Can I write the card in Russian or Kazakh?",
+    a: "Yes. Minimal Handwriting writes Russian and Kazakh, Elegant Calligraphy writes Russian. For any letter a script cannot draw, the preview switches to the closest hand that can and tells you, so no letter goes missing.",
+  },
+  {
+    q: "Is 101 roses really 101 stems?",
+    a: "Yes. Every stem in the 3D bouquet is one real stem in the order and on the WhatsApp message, and the price counts each one.",
+  },
+  {
     q: "Will my bouquet look exactly like the 3D model?",
     a: "The 3D bouquet shows the flowers, quantities, wrap and ribbon you chose. Real flowers vary in size and colour from stem to stem, so our florists match the shape and balance rather than every petal.",
   },
   {
     q: "How is the price worked out?",
-    a: "Each stem has its own price, then the wrap, any extras and a flat $10 delivery. Every part is listed under the total before you order: there are no other fees.",
+    a: "Each stem has its own price, then the wrap, the ribbon and card, and the delivery method you choose. Every part is listed under the total before you order: there are no other fees.",
   },
   {
     q: "When can it be delivered?",
-    a: "From the next day onward. Pick a date and a window at checkout and we confirm it with you before the bouquet is made.",
+    a: "Standard, Scheduled and Premium Surprise delivery from the next day, in the window you pick. Express can go the same day when the florist has the flowers: they confirm the time with you. We never promise a time we have not confirmed.",
   },
   {
     q: "Can I change a bouquet from the collection?",

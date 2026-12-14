@@ -24,7 +24,9 @@ export interface BouquetSceneProps {
   config: BouquetConfig;
   theme: ThemeId;
   snow: boolean;
-  mode: "hero" | "builder" | "preview";
+  mode: "hero" | "builder" | "preview" | "still";
+  /** For mode "still": a fixed camera (radians, and a distance factor). */
+  view?: { azimuth: number; elevation: number; zoom: number };
   selectedId?: string | null;
   onSelect?: (id: string | null) => void;
   handle?: MutableRefObject<SceneHandle | null>;
@@ -49,7 +51,7 @@ const useReducedMotion = () => {
 };
 
 /** Eases the camera out as the bouquet grows; the hero also floats and follows the pointer. */
-function CameraRig({ arrangement, mode, reducedMotion, controls, shiftX = 0 }: { shiftX?: number; arrangement: Arrangement | null; mode: BouquetSceneProps["mode"]; reducedMotion: boolean; controls: MutableRefObject<OrbitControlsImpl | null> }) {
+function CameraRig({ arrangement, mode, reducedMotion, controls, shiftX = 0, view }: { view?: BouquetSceneProps["view"]; shiftX?: number; arrangement: Arrangement | null; mode: BouquetSceneProps["mode"]; reducedMotion: boolean; controls: MutableRefObject<OrbitControlsImpl | null> }) {
   const { camera, size } = useThree();
   useEffect(() => {
     const cam = camera as THREE.PerspectiveCamera;
@@ -78,10 +80,26 @@ function CameraRig({ arrangement, mode, reducedMotion, controls, shiftX = 0 }: {
     const r = arrangement?.radius ?? 0.2;
     const aspect = size.width / Math.max(size.height, 1);
     const narrow = aspect < 0.9 ? Math.pow(1 / Math.max(aspect, 0.45), 0.75) : 1;
-    const desired = (mode === "hero" ? 1.45 + r * 1.6 : 1.25 + r * 2.1) * Math.min(narrow, 1.7);
-    const midY = mode === "hero" ? -0.22 : -0.2;
+    // Tall bouquets (orchids, delphinium) need the camera further back and a little higher.
+    const tall = Math.max(0, (arrangement ? arrangement.topY : 0.12) - 0.18);
+    const desired = (mode === "hero" ? 1.45 + r * 1.6 : 1.25 + r * 2.1 + tall * 1.8) * Math.min(narrow, 1.7);
+    const midY = (mode === "hero" ? -0.22 : -0.2) + tall * 0.45;
     target.current.set(0, midY, 0);
     const k = reducedMotion ? 1 : 1 - Math.exp(-Math.min(dt, 0.05) * 2.5);
+    if (mode === "still") {
+      const v = view ?? { azimuth: 0.5, elevation: 0.2, zoom: 1 };
+      // Fit the whole bouquet, floor to tallest bloom, in the frame (fov 32°).
+      const top = (arrangement?.topY ?? 0.12) + 0.09;
+      const tanHalf = Math.tan((16 * Math.PI) / 180);
+      const fitH = (top - FLOOR_Y) / (2 * tanHalf);
+      const fitW = (r * 2 + 0.12) / (2 * tanHalf * aspect);
+      const d = Math.max(fitH, fitW) * 1.18 * v.zoom;
+      // close views aim at the blooms, wide views at the whole bouquet
+      const ty = v.zoom < 0.8 ? (arrangement?.topY ?? 0.1) - 0.07 : (top + FLOOR_Y) / 2 + 0.02;
+      camera.position.set(Math.sin(v.azimuth) * Math.cos(v.elevation) * d, ty + Math.sin(v.elevation) * d, Math.cos(v.azimuth) * Math.cos(v.elevation) * d);
+      camera.lookAt(0, ty, 0);
+      return;
+    }
     if (mode !== "builder") {
       // Slow turntable; the hero also leans toward the pointer.
       const t = state.clock.elapsedTime;
@@ -132,7 +150,7 @@ function Warmup({ onReady }: { onReady: () => void }) {
 /** One hidden mesh per shader family, so warm-up compiles them even for an empty bouquet. */
 function Primer() {
   const m = materials();
-  const list = [m.petals["red-rose"], m.leaf, m.accent, m.stem];
+  const list = [...Object.values(m.petals), m.leaf, m.green, m.accent, m.stem];
   return (
     <group position={[0, -50, 0]} dispose={null}>
       {list.map((mat, i) => (
@@ -172,7 +190,7 @@ export default function BouquetScene(props: BouquetSceneProps) {
   const { config, theme, snow, mode, selectedId, onSelect, handle, className, backdrop = true, label } = props;
   const wrapper = useRef<HTMLDivElement>(null);
   const controls = useRef<OrbitControlsImpl | null>(null);
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useReducedMotion() || mode === "still";
   const [visible, setVisible] = useState(true);
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -183,12 +201,20 @@ export default function BouquetScene(props: BouquetSceneProps) {
     const mobile = window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
     const lowCores = (navigator.hardwareConcurrency ?? 8) <= 4;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- device capability is only known in the browser
-    setQuality({
+    if (mode === "still") setQuality({ dpr: 1, shadows: true, snow: 220 });
+    else setQuality({
       dpr: Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75),
       shadows: !mobile && !lowCores,
       snow: mobile ? 140 : 260,
     });
-  }, []);
+  }, [mode]);
+
+  // Still renders: tell the capture script when the picture has settled.
+  useEffect(() => {
+    if (mode !== "still" || !ready) return;
+    const t = window.setTimeout(() => (document.documentElement.dataset.sceneReady = "1"), 1500);
+    return () => window.clearTimeout(t);
+  }, [mode, ready]);
 
   // Stop rendering when the scene is off screen or the tab is hidden.
   useEffect(() => {
@@ -219,7 +245,7 @@ export default function BouquetScene(props: BouquetSceneProps) {
         shadows={quality.shadows ? "percentage" : false}
         dpr={quality.dpr}
         camera={{ fov: 32, position: [0, 0.75, 2.2], near: 0.05, far: 30 }}
-        gl={{ antialias: true, preserveDrawingBuffer: mode === "builder", powerPreference: "high-performance", alpha: !backdrop }}
+        gl={{ antialias: true, preserveDrawingBuffer: mode === "builder" || mode === "still", powerPreference: "high-performance", alpha: !backdrop }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.outputColorSpace = THREE.SRGBColorSpace;
@@ -261,7 +287,7 @@ export default function BouquetScene(props: BouquetSceneProps) {
             maxPolarAngle={Math.PI / 2 + 0.12}
           />
         )}
-        <CameraRig shiftX={props.shiftX} arrangement={arrangement} mode={mode} reducedMotion={reducedMotion} controls={controls} />
+        <CameraRig view={props.view} shiftX={props.shiftX} arrangement={arrangement} mode={mode} reducedMotion={reducedMotion} controls={controls} />
         <Capture handle={handle} controls={controls} />
         {!ready && <Primer />}
         <Warmup onReady={onReady} />

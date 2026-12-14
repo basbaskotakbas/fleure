@@ -1,37 +1,70 @@
+import { deliveryMethods, deliveryZones, scheduledSlots, timeWindows, type DeliveryMethodId } from "@/config/delivery";
+
 export interface CheckoutForm {
-  name: string;
-  phone: string;
-  email: string;
+  method: DeliveryMethodId;
+  zone: string;
   address: string;
+  apartment: string;
+  recipientName: string;
+  recipientPhone: string;
+  senderName: string;
+  senderPhone: string;
+  email: string;
   date: string; // yyyy-mm-dd
-  time: string;
+  window: string;
+  courierNote: string;
+  anonymous: boolean;
   notes: string;
-  cardMessage: string;
 }
+
+export const emptyCheckout = (): CheckoutForm => ({
+  method: "standard",
+  zone: "",
+  address: "",
+  apartment: "",
+  recipientName: "",
+  recipientPhone: "",
+  senderName: "",
+  senderPhone: "",
+  email: "",
+  date: "",
+  window: "",
+  courierNote: "",
+  anonymous: false,
+  notes: "",
+});
 
 export type CheckoutErrors = Partial<Record<keyof CheckoutForm, string>>;
 
-export const deliveryWindows = [
-  { id: "morning", label: "Morning, 9 am – 12 pm" },
-  { id: "afternoon", label: "Afternoon, 12 – 4 pm" },
-  { id: "evening", label: "Evening, 4 – 8 pm" },
-] as const;
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-const iso = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Earliest date for an order: today for Express (the florist confirms), tomorrow otherwise. */
+export const earliestDeliveryDate = (method: DeliveryMethodId = "standard", today = new Date()) =>
+  iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + (method === "express" ? 0 : 1)));
 
-/** Earliest date a new order can be delivered: tomorrow. */
-export const earliestDeliveryDate = (today = new Date()) =>
-  iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1));
+/** The windows offered for a method: narrower slots for Scheduled, none for Express. */
+export function windowsFor(method: DeliveryMethodId): Record<string, string> {
+  if (!deliveryMethods[method].window) return {};
+  return method === "scheduled" ? scheduledSlots : timeWindows;
+}
+
+const phoneOk = (v: string) => v.replace(/\D/g, "").length >= 7;
 
 export function validateCheckout(f: CheckoutForm, today = new Date()): CheckoutErrors {
   const e: CheckoutErrors = {};
-  if (f.name.trim().length < 2) e.name = "Please enter the name for the order.";
-  if (f.phone.replace(/\D/g, "").length < 7) e.phone = "Please enter a phone number we can call.";
+  const m = deliveryMethods[f.method];
+  if (!m) return { method: "Please choose how the bouquet should reach you." };
+  if (f.senderName.trim().length < 2) e.senderName = "Please enter your name.";
+  if (!phoneOk(f.senderPhone)) e.senderPhone = "Please enter a phone number we can call.";
   if (f.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) e.email = "This email address looks incomplete.";
-  if (f.address.trim().length < 8) e.address = "Please enter the full delivery address.";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) e.date = "Please choose a delivery date.";
-  else if (f.date < earliestDeliveryDate(today)) e.date = "The earliest delivery is tomorrow.";
-  if (!f.time) e.time = "Please choose a delivery window.";
+  if (m.address) {
+    if (!(f.zone in deliveryZones)) e.zone = "Please choose the delivery area.";
+    if (f.address.trim().length < 8) e.address = "Please enter the full street address.";
+    if (f.recipientName.trim().length < 2) e.recipientName = "Please enter who the flowers are for.";
+    if (!phoneOk(f.recipientPhone)) e.recipientPhone = "Please enter the recipient's phone, so the courier can reach them.";
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.date)) e.date = "Please choose a date.";
+  else if (f.date < earliestDeliveryDate(f.method, today)) e.date = f.method === "express" ? "Please choose today or a later date." : "The earliest date is tomorrow.";
+  if (m.window && !(f.window in windowsFor(f.method))) e.window = "Please choose a time window.";
   return e;
 }
