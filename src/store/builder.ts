@@ -16,7 +16,7 @@ import {
   type CardConfig,
   type SizeId,
 } from "@/lib/bouquet";
-import { defaultTheme, type ThemeId } from "@/lib/themes";
+import { defaultTheme, THEME_IDS, type ThemeId } from "@/lib/themes";
 
 export interface SavedDesign {
   id: string;
@@ -132,16 +132,26 @@ export const useBuilder = create<BuilderState>()(
     {
       name: "fleure-builder",
       version: 2,
-      // Earlier versions had six flowers, a short card and a gift box: read them into today's shape.
-      migrate: (persisted) => {
+      migrate: (persisted) => (persisted ?? {}) as never,
+      // localStorage is untrusted, and older versions had six flowers, a short card and a gift box:
+      // rebuild every field into today's shape on each load.
+      merge: (persisted, current) => {
         const p = (persisted ?? {}) as Record<string, unknown>;
-        const list = (v: unknown) => (Array.isArray(v) ? v : []);
+        const list = (v: unknown) => (Array.isArray(v) ? v : []).filter((x): x is Record<string, unknown> => !!x && typeof x === "object");
+        const str = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, max) : null);
         return {
-          ...p,
+          ...current,
           config: normalizeConfig(p.config),
-          past: list(p.past).map(normalizeConfig),
-          saved: list(p.saved).map((d: Record<string, unknown>) => ({ ...d, config: normalizeConfig(d.config) })),
-        } as never;
+          past: list(p.past).slice(-20).map(normalizeConfig),
+          saved: list(p.saved)
+            .slice(0, 12)
+            .map((d) => ({ id: str(d.id, 40) ?? `d${Math.random().toString(36).slice(2, 10)}`, name: str(d.name, 80) ?? "Saved bouquet", savedAt: Number(d.savedAt) || 0, config: normalizeConfig(d.config) })),
+          theme: typeof p.theme === "string" && (THEME_IDS as string[]).includes(p.theme) ? (p.theme as ThemeId) : current.theme,
+          themeChosen: p.themeChosen === true,
+          snow: typeof p.snow === "boolean" ? p.snow : current.snow,
+          editingCartId: str(p.editingCartId, 40),
+          baseName: str(p.baseName, 80),
+        };
       },
       skipHydration: true,
       partialize: (s) => ({

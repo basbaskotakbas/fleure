@@ -16,7 +16,7 @@ import { bouquetPrice, formatUSD, orderTotals } from "../pricing";
 import { buildWhatsAppMessage, whatsappLink } from "../whatsapp";
 import { decodeDesign, encodeDesign } from "../share";
 import { defaultTheme } from "../themes";
-import { emptyCheckout, validateCheckout, type CheckoutForm } from "../checkout";
+import { emptyCheckout, restoreCheckout, validateCheckout, type CheckoutForm } from "../checkout";
 import { collection, findItem } from "@/data/collection";
 import { FLOWER_IDS, flowerPrices, limits } from "@/config/pricing";
 import { flowers } from "@/data/flowers";
@@ -325,5 +325,22 @@ describe("checkout validation", () => {
     expect(validateCheckout({ ...good, method: "express", window: "", date: "2026-12-13" }, today)).toEqual({});
     expect(validateCheckout({ ...good, method: "scheduled", window: "morning" }, today).window).toBeTruthy();
     expect(validateCheckout({ ...good, method: "scheduled", window: "11" }, today)).toEqual({});
+  });
+});
+
+describe("saved checkout draft (untrusted)", () => {
+  it("drops unknown keys, bad types and unknown method or zone, and caps text", () => {
+    const f = restoreCheckout({ method: "teleport", zone: "mars", anonymous: "yes", notes: "x".repeat(5000), __proto__: { evil: 1 }, extra: 1, senderName: 42 });
+    expect(f.method).toBe("standard");
+    expect(f.zone).toBe("");
+    expect(f.anonymous).toBe(false);
+    expect(f.notes.length).toBe(600);
+    expect(f.senderName).toBe("");
+    expect(Object.keys(f).sort()).toEqual(Object.keys(emptyCheckout()).sort());
+  });
+  it("keeps a valid draft and survives garbage", () => {
+    expect(restoreCheckout({ method: "express", zone: "north", anonymous: true }).method).toBe("express");
+    expect(restoreCheckout(null)).toEqual(emptyCheckout());
+    expect(restoreCheckout("junk")).toEqual(emptyCheckout());
   });
 });

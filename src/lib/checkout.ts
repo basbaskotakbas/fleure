@@ -34,6 +34,21 @@ export const emptyCheckout = (): CheckoutForm => ({
   notes: "",
 });
 
+/** Reads a saved draft (untrusted: localStorage) back into a valid form; unknown or bad fields fall back to empty. */
+export function restoreCheckout(raw: unknown): CheckoutForm {
+  const out = emptyCheckout();
+  if (!raw || typeof raw !== "object") return out;
+  const r = raw as Record<string, unknown>;
+  for (const k of Object.keys(out) as (keyof CheckoutForm)[]) {
+    const v = r[k];
+    if (k === "anonymous") out.anonymous = v === true;
+    else if (k === "method") out.method = typeof v === "string" && v in deliveryMethods ? (v as DeliveryMethodId) : "standard";
+    else if (typeof v === "string") out[k] = v.slice(0, 600);
+  }
+  if (!(out.zone in deliveryZones)) out.zone = "";
+  return out;
+}
+
 export type CheckoutErrors = Partial<Record<keyof CheckoutForm, string>>;
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

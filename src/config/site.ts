@@ -10,12 +10,8 @@ export const siteConfig = {
   /** Canonical origin used for sitemap, Open Graph and structured data. Replace before launch. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fleure.example",
   locale: "en",
-  /**
-   * PLACEHOLDER — no real number yet.
-   * Set to the shop's WhatsApp number in international format, digits only (e.g. "15551234567").
-   * While empty, WhatsApp opens with the order text and lets the visitor pick the contact.
-   */
-  whatsappNumber: "",
+  /** Shop WhatsApp, international format, digits only (8 778 968 0645 in Kazakhstan = +7 778 968 0645). */
+  whatsappNumber: "77789680645",
   /** PLACEHOLDER contact details: replace with the shop's real ones. */
   email: "hello@fleure.example",
   studio: "Studio address to be announced",

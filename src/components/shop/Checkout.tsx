@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { DELIVERY_METHOD_IDS, deliveryMethods, deliveryZones, type DeliveryMethodId } from "@/config/delivery";
-import { emptyCheckout, earliestDeliveryDate, validateCheckout, windowsFor, type CheckoutErrors, type CheckoutForm } from "@/lib/checkout";
+import { emptyCheckout, earliestDeliveryDate, restoreCheckout, validateCheckout, windowsFor, type CheckoutErrors, type CheckoutForm } from "@/lib/checkout";
 import { paymentsEnabled, startOnlinePayment } from "@/lib/payments";
 import { formatUSD, orderTotals } from "@/lib/pricing";
 import { trackingSteps } from "@/lib/tracking";
@@ -52,7 +52,7 @@ export function Checkout() {
     try {
       const saved = localStorage.getItem(DRAFT_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring a draft from storage
-      if (saved) setForm({ ...emptyCheckout(), ...JSON.parse(saved) });
+      if (saved) setForm(restoreCheckout(JSON.parse(saved)));
     } catch {
       /* ignore a corrupt draft */
     }

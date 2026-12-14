@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { deliveryMethods, deliveryZones } from "@/config/delivery";
 import { limits } from "@/config/pricing";
 import { normalizeConfig, type BouquetConfig } from "@/lib/bouquet";
 import type { DeliveryChoice } from "@/lib/pricing";
@@ -70,10 +71,27 @@ export const useCart = create<CartState>()(
       skipHydration: true,
       partialize: (s) => ({ items: s.items, favorites: s.favorites, delivery: s.delivery }),
       // Older bags may hold the retired gift box or six-flower bouquets: normalise every line.
-      migrate: (persisted) => {
+      migrate: (persisted) => (persisted ?? {}) as never,
+      // localStorage is untrusted (edited by hand, or left by an older version): rebuild every field on load.
+      merge: (persisted, current) => {
         const p = (persisted ?? {}) as Record<string, unknown>;
-        const items = (Array.isArray(p.items) ? p.items : []).map((i: Record<string, unknown>) => ({ ...i, config: normalizeConfig(i.config) }));
-        return { ...p, items: items.filter((i) => i.config.stems.length > 0) } as never;
+        const items: CartItem[] = (Array.isArray(p.items) ? p.items : [])
+          .filter((i): i is Record<string, unknown> => !!i && typeof i === "object")
+          .map((i) => ({
+            id: typeof i.id === "string" ? i.id.slice(0, 40) : `c${Math.random().toString(36).slice(2, 10)}`,
+            name: typeof i.name === "string" ? i.name.slice(0, 80) : "Custom bouquet",
+            config: normalizeConfig(i.config),
+            quantity: clampQty(Number(i.quantity)),
+            ...(typeof i.slug === "string" ? { slug: i.slug.slice(0, 80) } : {}),
+          }))
+          .filter((i) => i.config.stems.length > 0);
+        const d = (p.delivery ?? {}) as Record<string, unknown>;
+        const delivery: DeliveryChoice = {
+          method: typeof d.method === "string" && d.method in deliveryMethods ? (d.method as DeliveryChoice["method"]) : "standard",
+          zone: typeof d.zone === "string" && d.zone in deliveryZones ? (d.zone as DeliveryChoice["zone"]) : "",
+        };
+        const favorites = Array.isArray(p.favorites) ? p.favorites.filter((f): f is string => typeof f === "string").slice(0, 100) : [];
+        return { ...current, items, favorites, delivery };
       },
     },
   ),
